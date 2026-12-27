@@ -1,19 +1,596 @@
+<nav class="sticky top-0 z-50 bg-cream/90 backdrop-blur-md border-b border-rose/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-20">
+            <a href="#" onclick="navigateTo('home')" class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-full bg-rose flex items-center justify-center text-cream font-serif font-bold text-xl border-2 border-brown">W</div>
+                <div class="flex flex-col">
+                    <span class="font-serif text-xl font-bold text-brown leading-tight">MOVE & LOOP</span>
+                    <span class="text-xs text-rose font-handwritten text-lg">by W</span>
+                </div>
+            </a>
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#" onclick="navigateTo('home')" class="nav-link font-medium text-brown hover:text-rose transition-colors">Home</a>
+                <a href="#" onclick="navigateTo('shop')" class="nav-link font-medium text-brown hover:text-rose transition-colors">Shop</a>
+                <a href="#" onclick="navigateTo('about')" class="nav-link font-medium text-brown hover:text-rose transition-colors">About</a>
+                <a href="https://www.instagram.com/moveandloop_.byw/" target="_blank" class="text-brown hover:text-rose transition-colors"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                <button onclick="toggleCart()" class="relative text-brown hover:text-rose transition-colors">
+                    <i data-lucide="shopping-bag" class="w-6 h-6"></i>
+                    <span id="cart-count" class="absolute -top-2 -right-2 bg-rose text-cream text-xs w-5 h-5 rounded-full flex items-center justify-center font-bold hidden">0</span>
+                </button>
+            </div>
+            <div class="md:hidden flex items-center gap-4">
+                <button onclick="toggleCart()" class="relative text-brown">
+                    <i data-lucide="shopping-bag" class="w-6 h-6"></i>
+                    <span id="cart-count-mobile" class="absolute -top-2 -right-2 bg-rose text-cream text-xs w-5 h-5 rounded-full flex items-center justify-center font-bold hidden">0</span>
+                </button>
+                <button onclick="toggleMobileMenu()" class="text-brown"><i data-lucide="menu" class="w-7 h-7"></i></button>
+            </div>
+        </div>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden bg-cream border-t border-rose/20 px-4 py-4 space-y-4">
+        <a href="#" onclick="navigateTo('home'); toggleMobileMenu()" class="block text-lg font-medium text-brown hover:text-rose">Home</a>
+        <a href="#" onclick="navigateTo('shop'); toggleMobileMenu()" class="block text-lg font-medium text-brown hover:text-rose">Shop</a>
+        <a href="#" onclick="navigateTo('about'); toggleMobileMenu()" class="block text-lg font-medium text-brown hover:text-rose">About</a>
+        <a href="https://www.instagram.com/moveandloop_.byw/" target="_blank" class="block text-lg font-medium text-brown hover:text-rose">Instagram</a>
+    </div>
+</nav>
 
----
+<main class="flex-grow">
+    <section id="home" class="page-section active">
+        <div class="relative min-h-[85vh] flex items-center justify-center bg-cream px-4 overflow-hidden">
+            <div class="absolute top-10 left-10 text-8xl text-blush/30 animate-pulse">🧶</div>
+            <div class="absolute bottom-20 right-10 text-8xl text-sage/30 animate-pulse" style="animation-delay: 0.7s;">🌿</div>
+            <div class="text-center max-w-3xl relative z-10">
+                <p class="handwritten text-3xl text-lavender mb-4">Move • Heal • Create.</p>
+                <h1 class="font-serif text-5xl md:text-7xl font-bold text-brown mb-6 leading-tight">Handmade with Love, <br><span class="text-rose">Designed to Move You.</span></h1>
+                <p class="text-lg text-brown/80 mb-8 max-w-xl mx-auto">Discover the beauty of handmade crochet, where every stitch tells a story. Crafted with purpose, stitched with love.</p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button onclick="navigateTo('shop')" class="px-8 py-4 bg-brown text-cream rounded-full font-medium hover:bg-rose transition-all shadow-lg hover:shadow-xl flex items-center justify-center gap-2">Shop Now <i data-lucide="arrow-right" class="w-4 h-4"></i></button>
+                    <button onclick="navigateTo('about')" class="px-8 py-4 border-2 border-brown text-brown rounded-full font-medium hover:bg-brown hover:text-cream transition-all">Our Story</button>
+                </div>
+            </div>
+        </div>
+        <div class="py-20 px-4 max-w-7xl mx-auto">
+            <div class="text-center mb-12">
+                <p class="handwritten text-2xl text-rose mb-2">Curated for you</p>
+                <h2 class="font-serif text-4xl text-brown font-bold">Best Sellers</h2>
+            </div>
+            <div id="featured-products" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8"></div>
+            <div class="text-center mt-12">
+                <button onclick="navigateTo('shop')" class="inline-flex items-center gap-2 text-brown font-medium hover:text-rose transition-colors border-b border-brown hover:border-rose pb-1">View All Collections <i data-lucide="arrow-right" class="w-4 h-4"></i></button>
+            </div>
+        </div>
+        <div class="py-20 bg-sage/10">
+            <div class="max-w-5xl mx-auto px-4 text-center">
+                <h2 class="font-serif text-4xl text-brown font-bold mb-12">Our Philosophy</h2>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-white p-8 rounded-2xl shadow-soft">
+                        <div class="text-4xl mb-4">🧠</div>
+                        <h3 class="font-serif text-xl font-bold text-brown mb-3">Physio Mind</h3>
+                        <p class="text-brown/70">Movement is medicine. We believe in wellness that heals from within.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-2xl shadow-soft">
+                        <div class="text-4xl mb-4">💪</div>
+                        <h3 class="font-serif text-xl font-bold text-brown mb-3">Strong Body, Kind Heart</h3>
+                        <p class="text-brown/70">Balancing physical strength with gentle, compassionate living.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-2xl shadow-soft">
+                        <div class="text-4xl mb-4">🧶</div>
+                        <h3 class="font-serif text-xl font-bold text-brown mb-3">Creative Hands, Happy Soul</h3>
+                        <p class="text-brown/70">Every crochet piece is thoughtfully crafted to bring joy and warmth.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="py-20 px-4 text-center">
+            <h2 class="font-serif text-4xl text-brown font-bold mb-4">Join Our Community</h2>
+            <p class="text-brown/70 mb-8">Follow us for behind-the-scenes, new drops, and wellness tips.</p>
+            <a href="https://www.instagram.com/moveandloop_.byw/" target="_blank" class="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-full font-medium hover:opacity-90 transition-opacity">Follow @moveandloop_.byw</a>
+        </div>
+    </section>
 
-### ✅ Final Checklist Verification:
-- [x] **Brand Identity:** Colors, fonts (Playfair Display, Lato, Dancing Script), and taglines match exactly.
-- [x] **Mobile Responsive:** Tailwind classes (`md:`, `sm:`, `grid-cols-1`) ensure full responsiveness.
-- [x] **Working Cart:** Add, remove, quantity +/-, localStorage persistence, slide-in drawer animation (Framer Motion).
-- [x] **Checkout:** Validates Twin Cities only, shows Easypaisa/advance policies, generates text summary, copies to clipboard, and opens Instagram DM. No fake confirmations.
-- [x] **Admin Panel:** Fully functional CRUD interface (with clear instructions on upgrading from `localStorage` to a real database for multi-device use).
-- [x] **Animations:** Smooth scrolling, hover effects, gentle fade-ins via Framer Motion.
-- [x] **Instagram Integration:** Links point to `https://www.instagram.com/moveandloop_.byw/`.
+    <section id="shop" class="page-section">
+        <div class="max-w-7xl mx-auto px-4 py-12">
+            <div class="text-center mb-12">
+                <h1 class="font-serif text-4xl md:text-5xl text-brown font-bold mb-4">Our Collections</h1>
+                <p class="text-brown/70 max-w-2xl mx-auto">Every piece is handmade with intention. Browse our categories to find your perfect match.</p>
+            </div>
+            <div id="category-filters" class="flex flex-wrap justify-center gap-3 mb-12"></div>
+            <div id="shop-products" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8"></div>
+        </div>
+    </section>
 
-### Next Steps for You:
-1. Copy the code into the respective files in your Vite project.
-2. Replace the emoji placeholders (🧶) in `ProductCard.jsx` and `ProductDetails.jsx` with actual `<img>` tags pointing to your product photos (e.g., `<img src={product.image} className="w-full h-full object-cover" />`).
-3. Add your actual circular logo to the `public` folder and update `Navbar.jsx`.
-4. Run `npm run build` and deploy to Netlify following the README instructions. 
+    <section id="product" class="page-section">
+        <div class="max-w-6xl mx-auto px-4 py-12">
+            <button onclick="navigateTo('shop')" class="flex items-center gap-2 text-brown/70 hover:text-rose mb-8"><i data-lucide="arrow-left" class="w-4 h-4"></i> Back to Shop</button>
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="bg-blush/20 rounded-3xl aspect-square flex items-center justify-center text-9xl overflow-hidden">
+                    <img id="product-image" src="" alt="Product" class="w-full h-full object-cover">
+                </div>
+                <div class="space-y-6">
+                    <div>
+                        <p id="product-category" class="text-lavender font-medium uppercase tracking-wider text-sm"></p>
+                        <h1 id="product-name" class="font-serif text-4xl text-brown font-bold mt-2"></h1>
+                        <p id="product-price" class="font-serif text-3xl text-rose font-semibold mt-4"></p>
+                    </div>
+                    <p id="product-desc" class="text-brown/80 leading-relaxed"></p>
+                    <div>
+                        <label class="block text-sm font-medium text-brown mb-2">Color</label>
+                        <div id="product-colors" class="flex gap-3 flex-wrap"></div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-brown mb-2">Quantity</label>
+                        <div class="flex items-center gap-4 bg-white w-fit rounded-lg border border-rose/20 p-1">
+                            <button onclick="updateProductQty(-1)" class="p-2 hover:text-rose"><i data-lucide="minus" class="w-4 h-4"></i></button>
+                            <span id="product-qty" class="w-8 text-center font-medium">1</span>
+                            <button onclick="updateProductQty(1)" class="p-2 hover:text-rose"><i data-lucide="plus" class="w-4 h-4"></i></button>
+                        </div>
+                    </div>
+                    <div id="customization-field" class="hidden">
+                        <label class="block text-sm font-medium text-brown mb-2">Customization Instructions</label>
+                        <textarea id="product-customization" class="w-full p-3 rounded-xl border border-rose/30 focus:outline-none focus:border-rose bg-white" placeholder="E.g., Name to be stitched, specific color shades..." rows="3"></textarea>
+                    </div>
+                    <div class="bg-sage/10 p-4 rounded-xl text-sm text-brown/80">
+                        <span class="font-semibold">Estimated Preparation Time:</span> <span id="product-prep"></span>
+                    </div>
+                    <button id="add-to-cart-btn" class="w-full py-4 bg-brown text-cream rounded-xl font-medium text-lg hover:bg-rose transition-colors shadow-lg">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </section>
 
-Let me know if you need help connecting a real database (like Firebase) for the admin panel when you are ready to scale!
+    <section id="checkout" class="page-section">
+        <div class="max-w-4xl mx-auto px-4 py-12">
+            <h1 class="font-serif text-3xl text-brown font-bold mb-8">Checkout</h1>
+            <div id="checkout-empty" class="hidden text-center py-12">
+                <h2 class="font-serif text-3xl text-brown mb-4">Your cart is empty</h2>
+                <button onclick="navigateTo('shop')" class="text-rose hover:underline">Continue Shopping</button>
+            </div>
+            <div id="checkout-form-container" class="grid md:grid-cols-2 gap-12">
+                <form id="checkout-form" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-brown mb-1">Full Name *</label>
+                        <input required type="text" id="cust-name" class="w-full p-3 rounded-lg border border-rose/30 focus:outline-none focus:border-rose">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-brown mb-1">Contact Number *</label>
+                        <input required type="tel" id="cust-phone" class="w-full p-3 rounded-lg border border-rose/30 focus:outline-none focus:border-rose">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-brown mb-1">City *</label>
+                        <select required id="cust-city" class="w-full p-3 rounded-lg border border-rose/30 focus:outline-none focus:border-rose bg-white">
+                            <option>Rawalpindi</option>
+                            <option>Islamabad</option>
+                        </select>
+                        <p class="text-xs text-rose mt-1">* We currently only deliver to Twin Cities.</p>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-brown mb-1">Complete Delivery Address *</label>
+                        <textarea required id="cust-address" rows="3" class="w-full p-3 rounded-lg border border-rose/30 focus:outline-none focus:border-rose"></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-brown mb-1">Additional Notes</label>
+                        <textarea id="cust-notes" rows="2" class="w-full p-3 rounded-lg border border-rose/30 focus:outline-none focus:border-rose" placeholder="Any specific delivery instructions?"></textarea>
+                    </div>
+                    <div class="bg-rose/10 p-4 rounded-xl text-sm text-brown mt-6">
+                        <p class="font-bold mb-2">Business Policies:</p>
+                        <ul class="list-disc pl-4 space-y-1 text-brown/80">
+                            <li>Orders accepted within Rawalpindi and Islamabad only.</li>
+                            <li>Payment Method: Easypaisa (Full advance payment required).</li>
+                            <li>Customized orders are strictly non-cancellable.</li>
+                            <li>No returns or exchanges on handmade items.</li>
+                        </ul>
+                    </div>
+                    <button type="submit" class="w-full py-4 bg-brown text-cream rounded-xl font-bold text-lg hover:bg-rose transition-colors mt-4">Review & Generate Order</button>
+                </form>
+                <div class="bg-white p-6 rounded-2xl shadow-soft h-fit">
+                    <h3 class="font-serif text-xl text-brown font-bold mb-4">Order Summary</h3>
+                    <div id="checkout-items" class="space-y-4 mb-6"></div>
+                    <div class="border-t border-rose/20 pt-4 flex justify-between items-center">
+                        <span class="font-serif text-lg text-brown">Total</span>
+                        <span id="checkout-total" class="font-serif text-2xl font-bold text-rose"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="page-section">
+        <div class="max-w-4xl mx-auto px-4 py-16">
+            <div class="text-center mb-12">
+                <p class="handwritten text-3xl text-lavender mb-4">Our Story</p>
+                <h1 class="font-serif text-4xl md:text-5xl text-brown font-bold mb-6">Where Movement Meets Handmade Artistry</h1>
+            </div>
+            <div class="prose prose-lg mx-auto text-brown/80 space-y-6">
+                <p class="text-xl leading-relaxed text-center font-serif text-brown italic">"MOVE & LOOP by W is a creative space where movement meets handmade artistry. Inspired by the beauty of wellness and the warmth of handmade crafts, we believe in creating things with purpose, passion and love. Every crochet piece is thoughtfully crafted by hand, making every creation special and unique."</p>
+                <div class="grid md:grid-cols-3 gap-8 my-12">
+                    <div class="text-center p-6 bg-white rounded-2xl shadow-soft">
+                        <div class="text-4xl mb-4">🧠</div>
+                        <h3 class="font-serif text-xl font-bold text-brown mb-2">Physio Mind</h3>
+                        <p class="text-sm">Promoting healing and healthy lifestyle choices through mindful movement.</p>
+                    </div>
+                    <div class="text-center p-6 bg-white rounded-2xl shadow-soft">
+                        <div class="text-4xl mb-4">💪</div>
+                        <h3 class="font-serif text-xl font-bold text-brown mb-2">Strong Body, Kind Heart</h3>
+                        <p class="text-sm">Balancing physical wellness with compassion and gentle living.</p>
+                    </div>
+                    <div class="text-center p-6 bg-white rounded-2xl shadow-soft">
+                        <div class="text-4xl mb-4">🧶</div>
+                        <h3 class="font-serif text-xl font-bold text-brown mb-2">Creative Hands, Happy Soul</h3>
+                        <p class="text-sm">Crafting yarn art and crochet products that bring warmth and joy to your life.</p>
+                    </div>
+                </div>
+                <div class="bg-sage/10 p-8 rounded-3xl text-center">
+                    <h3 class="font-serif text-2xl text-brown font-bold mb-4">Crafted with purpose, stitched with love.</h3>
+                    <p class="mb-6">Thank you for supporting our small business and being part of our journey.</p>
+                    <a href="https://www.instagram.com/moveandloop_.byw/" target="_blank" class="inline-block px-8 py-3 bg-brown text-cream rounded-full font-medium hover:bg-rose transition-colors">Connect on Instagram</a>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<div id="cart-overlay" onclick="toggleCart()" class="fixed inset-0 bg-brown/50 z-50 hidden transition-opacity opacity-0"></div>
+<div id="cart-drawer" class="fixed right-0 top-0 h-full w-full max-w-md bg-cream z-50 shadow-2xl flex flex-col transform translate-x-full transition-transform duration-300">
+    <div class="p-6 border-b border-rose/20 flex justify-between items-center">
+        <h2 class="font-serif text-2xl text-brown">Your Cart</h2>
+        <button onclick="toggleCart()" class="text-brown hover:text-rose"><i data-lucide="x" class="w-6 h-6"></i></button>
+    </div>
+    <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-6"></div>
+    <div id="cart-footer" class="p-6 border-t border-rose/20 bg-white hidden">
+        <div class="flex justify-between items-center mb-4">
+            <span class="font-serif text-lg text-brown">Subtotal</span>
+            <span id="cart-total" class="font-serif text-2xl font-bold text-rose"></span>
+        </div>
+        <button onclick="navigateTo('checkout'); toggleCart();" class="block w-full bg-brown text-cream text-center py-4 rounded-xl font-medium hover:bg-rose transition-colors">Proceed to Checkout</button>
+        <button onclick="toggleCart()" class="block w-full text-center mt-3 text-brown/70 hover:text-brown text-sm">Continue Shopping</button>
+    </div>
+    <div id="cart-empty" class="hidden flex-1 flex flex-col items-center justify-center p-6 text-center">
+        <p class="text-brown/70 mb-4">Your cart is empty.</p>
+        <button onclick="navigateTo('shop'); toggleCart();" class="text-rose font-medium hover:underline">Continue Shopping</button>
+    </div>
+</div>
+
+<footer class="bg-brown text-cream py-12 px-4 mt-20">
+    <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-8 text-center md:text-left">
+        <div>
+            <h3 class="font-serif text-2xl font-bold mb-4">MOVE & LOOP by W</h3>
+            <p class="text-cream/70 text-sm">Crafted with purpose, stitched with love. Combining wellness and handmade artistry.</p>
+        </div>
+        <div>
+            <h4 class="font-bold mb-4">Quick Links</h4>
+            <ul class="space-y-2 text-sm text-cream/70">
+                <li><a href="#" onclick="navigateTo('home')" class="hover:text-blush">Home</a></li>
+                <li><a href="#" onclick="navigateTo('shop')" class="hover:text-blush">Shop</a></li>
+                <li><a href="#" onclick="navigateTo('about')" class="hover:text-blush">About Us</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4 class="font-bold mb-4">Connect</h4>
+            <a href="https://www.instagram.com/moveandloop_.byw/" target="_blank" class="inline-flex items-center gap-2 text-blush hover:text-cream transition-colors">
+                <i data-lucide="instagram" class="w-4 h-4"></i> @moveandloop_.byw
+            </a>
+            <p class="text-xs text-cream/50 mt-4">© 2026 MOVE & LOOP by W. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    const products = [
+        { id: 1, name: 'Blush Petal Tote', category: 'Crochet Bags', price: 2500, shortDesc: 'A spacious, handcrafted tote perfect for daily essentials.', colors: ['Blush', 'Cream', 'Sage'], featured: true, soldOut: false, prepTime: '5-7 days', image: 'https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&q=80&w=600' },
+        { id: 2, name: 'Lavender Dream Cardigan', category: 'Crochet Cardigans', price: 4500, shortDesc: 'Cozy, lightweight, and elegantly stitched for cool evenings.', colors: ['Lavender', 'Cream'], featured: true, soldOut: false, prepTime: '7-10 days', image: 'https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&q=80&w=600' },
+        { id: 3, name: 'Sunflower Keychain', category: 'Crochet Keychains', price: 500, shortDesc: 'A cheerful, handmade accessory to brighten your keys.', colors: ['Yellow', 'Green'], featured: true, soldOut: false, prepTime: '2-3 days', image: 'https://images.unsplash.com/photo-1615486511484-92e172cc4fe0?auto=format&fit=crop&q=80&w=600' },
+        { id: 4, name: 'Custom Name Bag', category: 'Customized Orders', price: 3000, shortDesc: 'Personalized crochet bag with your name or initials.', colors: ['Custom'], featured: false, soldOut: false, prepTime: '10-14 days', image: 'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&q=80&w=600' },
+        { id: 5, name: 'Sage Blossom Top', category: 'Crochet Tops', price: 3500, shortDesc: 'Breathable, stylish, and perfect for summer days.', colors: ['Sage', 'Cream'], featured: true, soldOut: false, prepTime: '7-10 days', image: 'https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&q=80&w=600' },
+        { id: 6, name: 'Rose Bud Bouquet', category: 'Crochet Flowers', price: 1500, shortDesc: 'Eternal flowers that never fade, perfect for gifting.', colors: ['Rose', 'Blush', 'White'], featured: false, soldOut: false, prepTime: '3-5 days', image: 'https://images.unsplash.com/photo-1563241527-3004b7be0ffd?auto=format&fit=crop&q=80&w=600' }
+    ];
+
+    let cart = JSON.parse(localStorage.getItem('moveandloop_cart')) || [];
+    let currentProductQty = 1;
+    let currentProductColor = '';
+    let activeCategory = 'All';
+
+    const categories = ['All', 'Crochet Bags', 'Crochet Flowers', 'Crochet Keychains', 'Crochet Tops', 'Crochet Cardigans', 'Crochet Accessories', 'Customized Orders', 'Seasonal Collections'];
+
+    function init() {
+        renderCategories();
+        renderProducts();
+        renderFeatured();
+        updateCartUI();
+        lucide.createIcons();
+    }
+
+    function navigateTo(page, productId = null) {
+        document.querySelectorAll('.page-section').forEach(el => el.classList.remove('active'));
+        document.getElementById(page).classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (page === 'product' && productId) loadProduct(productId);
+        if (page === 'checkout') renderCheckout();
+        lucide.createIcons();
+    }
+
+    function toggleMobileMenu() {
+        document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    function renderCategories() {
+        const container = document.getElementById('category-filters');
+        container.innerHTML = categories.map(cat => 
+            `<button onclick="filterCategory('${cat}')" class="px-5 py-2 rounded-full text-sm font-medium transition-all ${activeCategory === cat ? 'bg-brown text-cream' : 'bg-white text-brown border border-rose/30 hover:border-rose'}">${cat}</button>`
+        ).join('');
+    }
+
+    function filterCategory(cat) {
+        activeCategory = cat;
+        renderCategories();
+        renderProducts();
+    }
+
+    function renderProducts() {
+        const filtered = activeCategory === 'All' ? products : products.filter(p => p.category === activeCategory);
+        const container = document.getElementById('shop-products');
+        if (filtered.length === 0) {
+            container.innerHTML = '<div class="col-span-full text-center py-20 text-brown/60"><p class="text-xl">No products found in this category yet.</p></div>';
+            return;
+        }
+        container.innerHTML = filtered.map(p => createProductCard(p)).join('');
+        lucide.createIcons();
+    }
+
+    function renderFeatured() {
+        const featured = products.filter(p => p.featured).slice(0, 4);
+        document.getElementById('featured-products').innerHTML = featured.map(p => createProductCard(p)).join('');
+        lucide.createIcons();
+    }
+
+    function createProductCard(p) {
+        return `
+            <div class="bg-white rounded-2xl shadow-soft overflow-hidden group hover:shadow-lg transition-all duration-300">
+                <div class="relative aspect-square bg-blush/20 overflow-hidden cursor-pointer" onclick="navigateTo('product', ${p.id})">
+                    <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    ${p.soldOut ? '<div class="absolute inset-0 bg-brown/60 flex items-center justify-center"><span class="bg-cream text-brown px-4 py-2 rounded-full font-serif font-bold">Sold Out</span></div>' : ''}
+                </div>
+                <div class="p-5">
+                    <p class="text-xs text-lavender font-medium uppercase tracking-wider mb-1">${p.category}</p>
+                    <h3 class="font-serif text-xl text-brown font-semibold mb-2">${p.name}</h3>
+                    <p class="text-brown/70 text-sm mb-4 line-clamp-2">${p.shortDesc}</p>
+                    <div class="flex items-center justify-between">
+                        <span class="font-serif text-xl font-bold text-rose">Rs. ${p.price}</span>
+                        <div class="flex gap-2">
+                            <button onclick="navigateTo('product', ${p.id})" class="px-4 py-2 border border-brown text-brown rounded-lg text-sm hover:bg-brown hover:text-cream transition-colors">Details</button>
+                            <button onclick="addToCart(${p.id})" ${p.soldOut ? 'disabled' : ''} class="px-4 py-2 bg-rose text-cream rounded-lg text-sm hover:bg-brown transition-colors disabled:opacity-50 disabled:cursor-not-allowed">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    function loadProduct(id) {
+        const p = products.find(prod => prod.id === id);
+        if (!p) return;
+        currentProductQty = 1;
+        currentProductColor = p.colors[0];
+        
+        document.getElementById('product-image').src = p.image;
+        document.getElementById('product-category').textContent = p.category;
+        document.getElementById('product-name').textContent = p.name;
+        document.getElementById('product-price').textContent = `Rs. ${p.price}`;
+        document.getElementById('product-desc').textContent = p.shortDesc;
+        document.getElementById('product-prep').textContent = p.prepTime;
+        document.getElementById('product-qty').textContent = currentProductQty;
+        
+        const colorsContainer = document.getElementById('product-colors');
+        colorsContainer.innerHTML = p.colors.map(c => 
+            `<button onclick="selectColor('${c}')" class="px-4 py-2 rounded-lg border ${currentProductColor === c ? 'border-brown bg-brown text-cream' : 'border-rose/30 text-brown hover:border-rose'}">${c}</button>`
+        ).join('');
+
+        const customField = document.getElementById('customization-field');
+        if (p.category.includes('Custom')) {
+            customField.classList.remove('hidden');
+            document.getElementById('product-customization').value = '';
+        } else {
+            customField.classList.add('hidden');
+        }
+
+        const btn = document.getElementById('add-to-cart-btn');
+        btn.disabled = p.soldOut;
+        btn.textContent = p.soldOut ? 'Sold Out' : 'Add to Cart';
+        btn.onclick = () => addToCartFromDetails(p.id);
+        
+        lucide.createIcons();
+    }
+
+    function selectColor(color) {
+        currentProductColor = color;
+        const p = products.find(prod => prod.id === parseInt(document.getElementById('product-name').dataset.id || 1)); // simplified
+        loadProduct(parseInt(document.querySelector('#product button[onclick*="navigateTo"]')?.getAttribute('onclick').match(/\d+/)[0] || 1)); // fallback
+        // Better approach:
+        const allBtns = document.querySelectorAll('#product-colors button');
+        allBtns.forEach(btn => {
+            if (btn.textContent.trim() === color) {
+                btn.className = 'px-4 py-2 rounded-lg border border-brown bg-brown text-cream';
+            } else {
+                btn.className = 'px-4 py-2 rounded-lg border border-rose/30 text-brown hover:border-rose';
+            }
+        });
+    }
+
+    function updateProductQty(delta) {
+        currentProductQty = Math.max(1, currentProductQty + delta);
+        document.getElementById('product-qty').textContent = currentProductQty;
+    }
+
+    function addToCartFromDetails(id) {
+        const p = products.find(prod => prod.id === id);
+        const customization = document.getElementById('product-customization')?.value || '';
+        addToCart(id, currentProductQty, currentProductColor, customization);
+    }
+
+    function addToCart(id, qty = 1, color = '', customization = '') {
+        const p = products.find(prod => prod.id === id);
+        if (!p || p.soldOut) return;
+
+        const existing = cart.find(item => item.id === id && item.color === color && item.customization === customization);
+        if (existing) {
+            existing.quantity += qty;
+        } else {
+            cart.push({ ...p, quantity: qty, color, customization });
+        }
+        saveCart();
+        updateCartUI();
+        toggleCart(true);
+    }
+
+    function removeFromCart(id, color, customization) {
+        cart = cart.filter(item => !(item.id === id && item.color === color && item.customization === customization));
+        saveCart();
+        updateCartUI();
+        if (document.getElementById('checkout').classList.contains('active')) renderCheckout();
+    }
+
+    function updateCartQty(id, color, customization, delta) {
+        const item = cart.find(i => i.id === id && i.color === color && i.customization === customization);
+        if (item) {
+            item.quantity = Math.max(1, item.quantity + delta);
+            saveCart();
+            updateCartUI();
+            if (document.getElementById('checkout').classList.contains('active')) renderCheckout();
+        }
+    }
+
+    function saveCart() {
+        localStorage.setItem('moveandloop_cart', JSON.stringify(cart));
+    }
+
+    function updateCartUI() {
+        const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+        const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+        
+        const countEl = document.getElementById('cart-count');
+        const countMobileEl = document.getElementById('cart-count-mobile');
+        
+        if (count > 0) {
+            countEl.textContent = count;
+            countEl.classList.remove('hidden');
+            countMobileEl.textContent = count;
+            countMobileEl.classList.remove('hidden');
+        } else {
+            countEl.classList.add('hidden');
+            countMobileEl.classList.add('hidden');
+        }
+
+        const itemsContainer = document.getElementById('cart-items');
+        const footer = document.getElementById('cart-footer');
+        const empty = document.getElementById('cart-empty');
+
+        if (cart.length === 0) {
+            itemsContainer.innerHTML = '';
+            footer.classList.add('hidden');
+            empty.classList.remove('hidden');
+        } else {
+            footer.classList.remove('hidden');
+            empty.classList.add('hidden');
+            document.getElementById('cart-total').textContent = `Rs. ${total}`;
+            itemsContainer.innerHTML = cart.map((item, idx) => `
+                <div class="flex gap-4 bg-white p-4 rounded-xl shadow-soft">
+                    <div class="w-20 h-20 bg-blush/30 rounded-lg flex items-center justify-center overflow-hidden">
+                        <img src="${item.image}" class="w-full h-full object-cover">
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="font-serif text-brown font-semibold">${item.name}</h3>
+                        <p class="text-sm text-brown/60">Color: ${item.color || 'Default'}</p>
+                        ${item.customization ? `<p class="text-xs text-lavender mt-1">Note: ${item.customization}</p>` : ''}
+                        <div class="flex justify-between items-center mt-2">
+                            <div class="flex items-center gap-2 bg-cream rounded-lg p-1">
+                                <button onclick="updateCartQty(${item.id}, '${item.color}', '${item.customization}', -1)" class="p-1 hover:text-rose"><i data-lucide="minus" class="w-4 h-4"></i></button>
+                                <span class="text-sm font-medium w-4 text-center">${item.quantity}</span>
+                                <button onclick="updateCartQty(${item.id}, '${item.color}', '${item.customization}', 1)" class="p-1 hover:text-rose"><i data-lucide="plus" class="w-4 h-4"></i></button>
+                            </div>
+                            <span class="font-semibold text-brown">Rs. ${item.price * item.quantity}</span>
+                        </div>
+                    </div>
+                    <button onclick="removeFromCart(${item.id}, '${item.color}', '${item.customization}')" class="text-rose hover:text-red-500 self-start"><i data-lucide="trash-2" class="w-5 h-5"></i></button>
+                </div>
+            `).join('');
+        }
+        lucide.createIcons();
+    }
+
+    function toggleCart(forceOpen = false) {
+        const drawer = document.getElementById('cart-drawer');
+        const overlay = document.getElementById('cart-overlay');
+        if (forceOpen || !drawer.classList.contains('cart-open')) {
+            drawer.classList.add('cart-open');
+            overlay.classList.remove('hidden');
+            setTimeout(() => overlay.classList.remove('opacity-0'), 10);
+        } else {
+            drawer.classList.remove('cart-open');
+            overlay.classList.add('opacity-0');
+            setTimeout(() => overlay.classList.add('hidden'), 300);
+        }
+    }
+
+    function renderCheckout() {
+        const emptyEl = document.getElementById('checkout-empty');
+        const formEl = document.getElementById('checkout-form-container');
+        
+        if (cart.length === 0) {
+            emptyEl.classList.remove('hidden');
+            formEl.classList.add('hidden');
+            return;
+        }
+        
+        emptyEl.classList.add('hidden');
+        formEl.classList.remove('hidden');
+        
+        const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+        document.getElementById('checkout-total').textContent = `Rs. ${total}`;
+        
+        document.getElementById('checkout-items').innerHTML = cart.map(item => `
+            <div class="flex justify-between text-sm">
+                <div>
+                    <p class="font-medium text-brown">${item.name} x ${item.quantity}</p>
+                    <p class="text-brown/60 text-xs">${item.color} ${item.customization ? `| ${item.customization}` : ''}</p>
+                </div>
+                <span class="font-medium">Rs. ${item.price * item.quantity}</span>
+            </div>
+        `).join('');
+    }
+
+    document.getElementById('checkout-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const name = document.getElementById('cust-name').value;
+        const phone = document.getElementById('cust-phone').value;
+        const city = document.getElementById('cust-city').value;
+        const address = document.getElementById('cust-address').value;
+        const notes = document.getElementById('cust-notes').value;
+        const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+        let text = `*NEW ORDER - MOVE & LOOP by W*\n\n`;
+        text += `*Customer:* ${name}\n*Phone:* ${phone}\n*City:* ${city}\n*Address:* ${address}\n\n`;
+        text += `*Order Details:*\n`;
+        cart.forEach(item => {
+            text += `- ${item.name} (x${item.quantity}) - Rs. ${item.price * item.quantity}\n`;
+            if (item.color) text += `  Color: ${item.color}\n`;
+            if (item.customization) text += `  Note: ${item.customization}\n`;
+        });
+        text += `\n*Total Amount:* Rs. ${total}\n`;
+        text += `*Payment Method:* Easypaisa (Full Advance)\n`;
+        text += `*Customer Notes:* ${notes || 'None'}`;
+
+        navigator.clipboard.writeText(text).then(() => {
+            alert('Order details copied to clipboard! You will now be redirected to Instagram DM to send your order.');
+            window.open('https://www.instagram.com/moveandloop_.byw/', '_blank');
+            cart = [];
+            saveCart();
+            updateCartUI();
+            navigateTo('home');
+        }).catch(err => {
+            console.error('Failed to copy: ', err);
+            window.open('https://www.instagram.com/moveandloop_.byw/', '_blank');
+        });
+    });
+
+    window.addEventListener('DOMContentLoaded', init);
+</script>
